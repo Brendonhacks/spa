@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join Opal's Glow Spa membership — Bronze, Silver, Gold, and Platinum tiers with exclusive perks, priority booking, and monthly treatments in Abuja.">
+    <title>Membership — Opal's Glow Wellness Spa</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#7b1030;--secondary:#b85c2d;--gold:#f0b35a;--dark:#14060b;--deep:#240913;--cream:#fff5ee;--white:#ffffff;--text:#d7d7d7;--glass:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.1)}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{font-family:'Satoshi',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden;cursor:none}
+        h1,h2,h3,h4,h5,h6{font-family:'Clash Display',sans-serif;font-weight:600;color:var(--cream)}a{text-decoration:none;color:inherit}img{max-width:100%}
+        .preloader{position:fixed;inset:0;z-index:99999;background:var(--dark);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .6s,visibility .6s}
+        .preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .preloader-spinner{width:60px;height:60px;border-radius:50%;border:3px solid rgba(240,179,90,0.15);border-top-color:var(--gold);animation:spin 1s linear infinite}
+        .preloader-text{font-family:'Clash Display';color:var(--gold);margin-top:18px;font-size:1.1rem;letter-spacing:3px;text-transform:uppercase}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .cursor-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99998;transition:transform .15s;box-shadow:0 0 12px rgba(240,179,90,0.6)}
+        .cursor-ring{width:40px;height:40px;border:1.5px solid rgba(240,179,90,0.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99997;transition:transform .25s,width .3s,height .3s,border-color .3s}
+        .cursor-dot.hover{transform:scale(2.5)}.cursor-ring.hover{width:60px;height:60px;border-color:var(--gold)}
+        @media(max-width:768px){.cursor-dot,.cursor-ring{display:none}body{cursor:auto}}
+        .back-top{position:fixed;left:20px;bottom:30px;width:52px;height:52px;border-radius:50%;background:linear-gradient(45deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;z-index:999;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s,transform .3s;box-shadow:0 0 25px rgba(240,179,90,0.35);border:none;color:var(--gold);font-size:1.2rem}
+        .back-top.visible{opacity:1;visibility:visible}.back-top:hover{transform:translateY(-4px)}
+        .whatsapp-chat{position:fixed;right:20px;bottom:30px;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:999;color:#fff;font-size:1.7rem;transition:transform .3s}
+        @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}50%{box-shadow:0 0 0 15px rgba(37,211,102,0)}}.whatsapp-chat{animation:pulse 2s infinite}
+        .navbar-spa{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 0;transition:all .4s}
+        .navbar-spa.scrolled{background:rgba(20,6,11,0.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--glass-border);padding:12px 0}
+        .nav-brand{font-family:'Clash Display';font-size:1.5rem;font-weight:700;color:var(--gold)!important}
+        .nav-link-spa{color:var(--text)!important;font-size:.9rem;position:relative;padding:8px 16px!important;transition:color .3s}
+        .nav-link-spa::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--gold);transition:width .3s,left .3s}
+        .nav-link-spa:hover{color:var(--gold)!important}.nav-link-spa:hover::after{width:60%;left:20%}
+        .nav-cta{background:linear-gradient(45deg,var(--primary),var(--secondary));color:#fff!important;padding:10px 24px!important;border-radius:50px;font-size:.85rem;font-weight:500;transition:all .3s;border:none}
+        .nav-cta:hover{box-shadow:0 8px 25px rgba(240,179,90,0.3);transform:translateY(-2px)}.nav-cta::after{display:none!important}
+        .nav-social a{color:var(--text);font-size:1rem;margin-left:12px;transition:color .3s}.nav-social a:hover{color:var(--gold)}
+        .offcanvas{background:var(--dark)!important;border-right:1px solid var(--glass-border)!important}.offcanvas .btn-close{filter:invert(1)}
+
+        /* MORE DROPDOWN */
+        .nav-more-wrapper{position:relative}
+        .nav-more-btn{color:var(--text)!important;font-size:.9rem;font-weight:400;padding:8px 16px!important;transition:color .3s;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:'Satoshi',sans-serif;position:relative}
+        .nav-more-btn::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--gold);transition:width .3s,left .3s}
+        .nav-more-btn:hover{color:var(--gold)!important}
+        .nav-more-btn:hover::after{width:60%;left:20%}
+        .nav-more-btn .bi-chevron-down{font-size:.6rem;transition:transform .3s}
+        .nav-more-wrapper.open .nav-more-btn .bi-chevron-down{transform:rotate(180deg)}
+        .nav-more-dropdown{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(10px);min-width:220px;padding:10px 0;background:rgba(36,9,19,0.96);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:14px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s,transform .3s;box-shadow:0 20px 50px rgba(0,0,0,0.5);z-index:100}
+        .nav-more-wrapper.open .nav-more-dropdown{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+        .nav-more-dropdown::before{content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:rgba(36,9,19,0.96);border-left:1px solid var(--glass-border);border-top:1px solid var(--glass-border)}
+        .nav-more-dropdown a{display:flex;align-items:center;gap:10px;padding:10px 20px;color:var(--text);font-size:.88rem;transition:all .25s}
+        .nav-more-dropdown a i{font-size:.95rem;width:20px;text-align:center;color:rgba(240,179,90,0.5);transition:color .25s}
+        .nav-more-dropdown a:hover{color:var(--gold);background:rgba(240,179,90,0.06)}
+        .nav-more-dropdown a:hover i{color:var(--gold)}
+        .nav-more-dropdown .dropdown-divider{border-top:1px solid var(--glass-border);margin:6px 16px}
+
+        /* MOBILE NAV SECTION LABELS */
+        .mobile-nav-section-label{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:rgba(240,179,90,0.5);padding:12px 0 4px;margin-top:8px;font-weight:500}
+        .mobile-nav-section-label:first-child{margin-top:0}
+
+        .main-btn{background:linear-gradient(45deg,var(--primary),var(--secondary));color:#fff;padding:15px 34px;border-radius:50px;border:none;transition:.4s;text-decoration:none;display:inline-block;font-family:'Satoshi';font-size:.95rem;font-weight:500;cursor:pointer}
+        .main-btn:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(240,179,90,0.25);color:#fff}
+        .glow-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.35}
+        .section-tag{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:.78rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;font-weight:500}
+        .section-tag i{font-size:.5rem}
+        .page-hero{padding:160px 0 80px;position:relative;overflow:hidden;text-align:center}
+        .page-hero-bg{position:absolute;inset:0;z-index:0;background:url('images/about-hero.png') center/cover no-repeat}
+        .page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,6,11,0.95),rgba(36,9,19,0.85))}
+        .page-hero .container{position:relative;z-index:2}.page-hero h1{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:14px}
+        .page-hero .breadcrumb{justify-content:center;gap:8px;font-size:.85rem}.page-hero .breadcrumb a{color:var(--gold)}.page-hero .breadcrumb .active{color:var(--text)}
+
+        .member-card{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(12px);border-radius:20px;padding:40px 30px;transition:all .4s;height:100%;position:relative;overflow:hidden}
+        .member-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(240,179,90,0.12)}
+        .member-card.featured{border-color:rgba(240,179,90,0.4)}
+        .member-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--gold),var(--secondary))}
+        .member-badge{position:absolute;top:20px;right:20px;background:linear-gradient(45deg,var(--primary),var(--secondary));padding:5px 14px;border-radius:50px;font-size:.68rem;color:#fff;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+        .member-icon{width:60px;height:60px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+        .member-icon.bronze{background:linear-gradient(135deg,#8B5E3C,#CD7F32);color:#fff}
+        .member-icon.silver{background:linear-gradient(135deg,#A0A0A0,#E0E0E0);color:#333}
+        .member-icon.gold{background:linear-gradient(135deg,var(--secondary),var(--gold));color:#fff}
+        .member-icon.platinum{background:linear-gradient(135deg,#6B7B8D,#B8C6D4);color:#fff}
+        .member-card h4{text-align:center;font-size:1.3rem;margin-bottom:6px}
+        .member-card .price{text-align:center;margin-bottom:24px}
+        .member-card .price .amount{font-family:'Clash Display';font-size:2.2rem;font-weight:700;color:var(--gold)}
+        .member-card .price .period{font-size:.82rem;color:var(--text)}
+        .member-features{list-style:none;padding:0;margin-bottom:30px}
+        .member-features li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:.87rem;border-bottom:1px solid rgba(255,255,255,0.04)}
+        .member-features li:last-child{border:none}
+        .member-features li i{color:var(--gold);font-size:.85rem;margin-top:3px;flex-shrink:0}
+
+        .perks-section{padding:100px 0;background:var(--deep);position:relative;overflow:hidden}
+        .perk-item{display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--glass-border)}
+        .perk-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(45deg,rgba(123,16,48,0.3),rgba(184,92,45,0.2));display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.2rem;flex-shrink:0;border:1px solid rgba(240,179,90,0.15)}
+        .perk-text h5{font-size:1rem;margin-bottom:4px}.perk-text p{font-size:.85rem;color:var(--text);line-height:1.6}
+
+        .site-footer{padding:80px 0 0;background:var(--dark);border-top:1px solid var(--glass-border)}
+        .footer-brand{font-family:'Clash Display';font-size:1.5rem;font-weight:700;color:var(--gold);margin-bottom:14px}
+        .footer-desc{font-size:.88rem;color:var(--text);line-height:1.7;margin-bottom:20px}
+        .footer-social a{width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:inline-flex;align-items:center;justify-content:center;color:var(--text);font-size:1rem;margin-right:8px;transition:all .3s}
+        .footer-social a:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+        .footer-title{font-family:'Clash Display';font-size:1.05rem;color:var(--cream);margin-bottom:20px}
+        .footer-links{list-style:none;padding:0}.footer-links li{margin-bottom:10px}.footer-links a{color:var(--text);font-size:.88rem;transition:color .3s}.footer-links a:hover{color:var(--gold)}
+        .footer-contact li{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;color:var(--text);font-size:.88rem}.footer-contact li i{color:var(--gold);font-size:1rem;margin-top:3px}
+        .footer-bottom{margin-top:50px;padding:20px 0;border-top:1px solid var(--glass-border);text-align:center;font-size:.82rem;color:rgba(255,255,255,0.4)}
+        .mobile-bottom-bar{display:none;position:fixed;bottom:0;left:0;width:100%;background:rgba(20,6,11,0.95);backdrop-filter:blur(15px);border-top:1px solid var(--glass-border);z-index:998;padding:10px 0;justify-content:space-around}
+        .mobile-bottom-bar a{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text);font-size:.65rem;text-transform:uppercase;letter-spacing:.5px}
+        .mobile-bottom-bar a i{font-size:1.2rem;color:var(--gold)}
+        @media(max-width:768px){.mobile-bottom-bar{display:flex}.whatsapp-chat{bottom:80px}.back-top{bottom:80px}body{padding-bottom:60px}}
+    </style>
+</head>
+<body>
+    <div class="preloader" id="preloader"><div class="preloader-spinner"></div><div class="preloader-text">Opal's Glow</div></div>
+    <div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div>
+    <button class="back-top" id="backTop"><i class="bi bi-arrow-up"></i></button>
+    <a href="https://wa.me/2348150242159" target="_blank" class="whatsapp-chat"><i class="bi bi-whatsapp"></i></a>
+
+    <nav class="navbar-spa" id="navbar"><div class="container"><div class="d-flex align-items-center justify-content-between">
+        <a href="index.html" class="nav-brand">Opal's Glow</a>
+        <div class="d-none d-lg-flex align-items-center gap-0">
+            <a href="index.html" class="nav-link-spa">Home</a>
+            <a href="about.html" class="nav-link-spa">About</a>
+            <a href="services.html" class="nav-link-spa">Services</a>
+            <a href="pricing.html" class="nav-link-spa">Pricing</a>
+            <a href="gallery.html" class="nav-link-spa">Gallery</a>
+            <a href="testimonials.html" class="nav-link-spa">Reviews</a>
+            <div class="nav-more-wrapper" id="navMoreWrapper">
+                <button class="nav-more-btn" id="navMoreBtn" type="button">More <i class="bi bi-chevron-down"></i></button>
+                <div class="nav-more-dropdown" id="navMoreDropdown">
+                    <!-- <a href="testimonials.html"><i class="bi bi-chat-quote"></i> Reviews</a> -->
+                    <a href="membership.html"><i class="bi bi-gem"></i> Membership</a>
+                    <a href="blog.html"><i class="bi bi-journal-text"></i> Blog</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="faq.html"><i class="bi bi-question-circle"></i> FAQ</a>
+                    <a href="contact.html"><i class="bi bi-envelope"></i> Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="d-none d-lg-flex align-items-center gap-3"><div class="nav-social"><a href="#"><i class="bi bi-instagram"></i></a><a href="https://wa.me/2348150242159"><i class="bi bi-whatsapp"></i></a><a href="tel:+2348150242159"><i class="bi bi-telephone"></i></a></div><a href="booking.html" class="nav-link-spa nav-cta">Book Appointment</a></div>
+        <button class="btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" style="color:var(--gold);font-size:1.5rem;border:none;"><i class="bi bi-list"></i></button>
+    </div></div></nav>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu"><div class="offcanvas-header"><h5 class="offcanvas-title" style="color:var(--gold);font-family:'Clash Display';font-weight:700;">Opal's Glow</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div><div class="offcanvas-body"><div class="d-flex flex-column gap-0">
+        <div class="mobile-nav-section-label">Main</div>
+        <a href="index.html" class="nav-link-spa">Home</a>
+        <a href="about.html" class="nav-link-spa">About Us</a>
+        <a href="services.html" class="nav-link-spa">Services</a>
+        <a href="pricing.html" class="nav-link-spa">Pricing</a>
+        <a href="gallery.html" class="nav-link-spa">Gallery</a>
+        <!-- <a href="booking.html" class="nav-link-spa">Book Appointment</a> -->
+        <div class="mobile-nav-section-label">Explore</div>
+        <a href="testimonials.html" class="nav-link-spa">Reviews</a>
+        <a href="membership.html" class="nav-link-spa">Membership</a>
+        <a href="blog.html" class="nav-link-spa">Blog</a>
+        <a href="faq.html" class="nav-link-spa">FAQ</a>
+        <a href="contact.html" class="nav-link-spa">Contact</a>
+        <hr style="border-color:var(--glass-border);margin:10px 0;">
+        <a href="booking.html" class="main-btn text-center" style="margin-top:6px;">Book Appointment</a>
+        <div class="d-flex gap-3 mt-4">
+            <a href="#" style="color:var(--gold);font-size:1.3rem"><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/2348150242159" style="color:var(--gold);font-size:1.3rem"><i class="bi bi-whatsapp"></i></a>
+            <a href="tel:+2348150242159" style="color:var(--gold);font-size:1.3rem"><i class="bi bi-telephone"></i></a>
+        </div>
+    </div></div></div>
+
+    <section class="page-hero"><div class="page-hero-bg"></div><div class="glow-orb" style="width:400px;height:400px;background:var(--primary);top:-100px;right:-100px;"></div><div class="container"><h1 data-aos="fade-up">Membership</h1><nav class="breadcrumb" data-aos="fade-up" data-aos-delay="100"><a href="index.html">Home</a><span style="color:rgba(255,255,255,0.3)"> / </span><span class="active">Membership</span></nav></div></section>
+
+    <section style="padding:100px 0;position:relative;overflow:hidden;">
+        <div class="glow-orb" style="width:400px;height:400px;background:var(--secondary);bottom:-150px;right:-100px;"></div>
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <div class="section-tag justify-content-center"><i class="bi bi-circle-fill"></i> Membership Plans</div>
+                <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:16px;">Your Glow, On Repeat</h2>
+                <p style="max-width:560px;margin:0 auto;color:var(--text);font-size:.95rem;">Join our monthly membership for exclusive perks, savings, and priority access to Abuja's best spa treatments.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="member-card" data-tilt>
+                        <div class="member-icon bronze"><i class="bi bi-gem"></i></div>
+                        <h4>Bronze Glow</h4>
+                        <div class="price"><span class="amount">₦30,000</span><br><span class="period">/ month</span></div>
+                        <ul class="member-features">
+                            <li><i class="bi bi-check-circle-fill"></i> 1 Basic Facial per month</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 10% off all treatments</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Free skin consultation</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Birthday treat</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Priority WhatsApp booking</li>
+                        </ul>
+                        <a href="booking.html" class="main-btn w-100 text-center" style="padding:12px;font-size:.85rem;">Join Bronze</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="member-card" data-tilt>
+                        <div class="member-icon silver"><i class="bi bi-shield-check"></i></div>
+                        <h4>Silver Glow</h4>
+                        <div class="price"><span class="amount">₦60,000</span><br><span class="period">/ month</span></div>
+                        <ul class="member-features">
+                            <li><i class="bi bi-check-circle-fill"></i> 1 Hydra Facial per month</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 15% off all treatments</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 1 Free massage quarterly</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Free aftercare products</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Priority booking</li>
+                        </ul>
+                        <a href="booking.html" class="main-btn w-100 text-center" style="padding:12px;font-size:.85rem;">Join Silver</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="member-card featured" data-tilt>
+                        <span class="member-badge">Best Value</span>
+                        <div class="member-icon gold"><i class="bi bi-star-fill"></i></div>
+                        <h4>Gold Glow</h4>
+                        <div class="price"><span class="amount">₦100,000</span><br><span class="period">/ month</span></div>
+                        <ul class="member-features">
+                            <li><i class="bi bi-check-circle-fill"></i> 1 Hydra Facial Deluxe monthly</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 20% off all treatments</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 1 Free IV Therapy quarterly</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Full product kit monthly</li>
+                            <li><i class="bi bi-check-circle-fill"></i> VIP priority booking</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Free sauna access</li>
+                        </ul>
+                        <a href="booking.html" class="main-btn w-100 text-center" style="padding:12px;font-size:.85rem;">Join Gold</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="member-card" data-tilt>
+                        <div class="member-icon platinum"><i class="bi bi-trophy"></i></div>
+                        <h4>Platinum Glow</h4>
+                        <div class="price"><span class="amount">₦180,000</span><br><span class="period">/ month</span></div>
+                        <ul class="member-features">
+                            <li><i class="bi bi-check-circle-fill"></i> 2 Treatments of choice monthly</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 30% off everything</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Monthly IV + Facial combo</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Full skincare product set</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Unlimited sauna access</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Bring a friend free monthly</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Private treatment room</li>
+                        </ul>
+                        <a href="booking.html" class="main-btn w-100 text-center" style="padding:12px;font-size:.85rem;">Join Platinum</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="perks-section">
+        <div class="container">
+            <div class="row align-items-start g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="section-tag"><i class="bi bi-circle-fill"></i> Why Join</div>
+                    <h2 style="font-size:2rem;margin-bottom:16px;">Membership Perks</h2>
+                    <p style="color:var(--text);line-height:1.7;font-size:.95rem;">More than savings — it's a lifestyle upgrade. Our members enjoy a premium spa experience every single month.</p>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="perk-item"><div class="perk-icon"><i class="bi bi-calendar-star"></i></div><div class="perk-text"><h5>Priority Booking</h5><p>Skip the queue — members get first access to preferred time slots.</p></div></div>
+                    <div class="perk-item"><div class="perk-icon"><i class="bi bi-percent"></i></div><div class="perk-text"><h5>Exclusive Discounts</h5><p>Save 10–30% on every treatment, product, and add-on service.</p></div></div>
+                    <div class="perk-item"><div class="perk-icon"><i class="bi bi-gift"></i></div><div class="perk-text"><h5>Monthly Freebies</h5><p>Free products, treatments, and upgrades included in your plan.</p></div></div>
+                    <div class="perk-item"><div class="perk-icon"><i class="bi bi-cake2"></i></div><div class="perk-text"><h5>Birthday Treat</h5><p>Special birthday treatment and gift to celebrate your day.</p></div></div>
+                    <div class="perk-item" style="border:none"><div class="perk-icon"><i class="bi bi-person-check"></i></div><div class="perk-text"><h5>Dedicated Specialist</h5><p>Gold & Platinum members get a dedicated therapist who knows their skin.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer"><div class="container"><div class="row g-4">
+        <div class="col-lg-4 col-md-6"><div class="footer-brand">Opal's Glow</div><p class="footer-desc">Abuja's premier luxury wellness and medical spa.</p><div class="footer-social"><a href="#"><i class="bi bi-instagram"></i></a><a href="https://wa.me/2348150242159"><i class="bi bi-whatsapp"></i></a><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-tiktok"></i></a></div></div>
+        <div class="col-lg-2 col-md-6"><h5 class="footer-title">Quick Links</h5><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li></ul></div>
+        <div class="col-lg-3 col-md-6"><h5 class="footer-title">Treatments</h5><ul class="footer-links"><li><a href="service-details.html">Facial Treatments</a></li><li><a href="service-details.html">Massage Therapy</a></li><li><a href="service-details.html">IV Therapy</a></li><li><a href="service-details.html">Botox & Fillers</a></li><li><a href="service-details.html">Body Sculpting</a></li></ul></div>
+        <div class="col-lg-3 col-md-6"><h5 class="footer-title">Contact Us</h5><ul class="footer-contact list-unstyled"><li><i class="bi bi-geo-alt"></i> Abuja, Nigeria</li><li><i class="bi bi-telephone"></i> +234 815 024 2159</li><li><i class="bi bi-whatsapp"></i> +234 815 024 2159</li><li><i class="bi bi-instagram"></i> @opalsglowspa</li><li><i class="bi bi-clock"></i> Mon–Sat: 9AM – 8PM</li></ul></div>
+    </div><div class="footer-bottom">© 2026 Opal's Glow Wellness Spa. All Rights Reserved. | <a href="privacy.html" style="color:rgba(255,255,255,0.5)">Privacy</a> | <a href="terms.html" style="color:rgba(255,255,255,0.5)">Terms</a></div></div></footer>
+    <div class="mobile-bottom-bar"><a href="tel:+2348150242159"><i class="bi bi-telephone"></i> Call</a><a href="https://wa.me/2348150242159" target="_blank"><i class="bi bi-whatsapp"></i> WhatsApp</a><a href="booking.html"><i class="bi bi-calendar-check"></i> Book</a></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+    <script>
+    window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('hidden'),1200)});
+    const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');let mx=0,my=0,rx=0,ry=0;document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx-4+'px';dot.style.top=my-4+'px'});function animRing(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx-20+'px';ring.style.top=ry-20+'px';requestAnimationFrame(animRing)}animRing();document.querySelectorAll('a,button,.member-card').forEach(el=>{el.addEventListener('mouseenter',()=>{dot.classList.add('hover');ring.classList.add('hover')});el.addEventListener('mouseleave',()=>{dot.classList.remove('hover');ring.classList.remove('hover')})});const backTop=document.getElementById('backTop');window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>500));backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));const navbar=document.getElementById('navbar');window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
+
+    // MORE DROPDOWN
+    const moreWrapper=document.getElementById('navMoreWrapper'),moreBtn=document.getElementById('navMoreBtn');
+    moreBtn.addEventListener('click',e=>{e.stopPropagation();moreWrapper.classList.toggle('open')});
+    document.addEventListener('click',e=>{if(!moreWrapper.contains(e.target))moreWrapper.classList.remove('open')});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')moreWrapper.classList.remove('open')});
+
+    AOS.init({duration:1000,once:true,offset:80});if(typeof VanillaTilt!=='undefined')VanillaTilt.init(document.querySelectorAll('[data-tilt]'),{max:8,speed:400,glare:true,'max-glare':0.15});if(typeof Lenis!=='undefined'){const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});function raf(time){lenis.raf(time);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+    </script>
+</body>
+</html>
